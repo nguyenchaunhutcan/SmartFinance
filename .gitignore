@@ -1,0 +1,42 @@
+# Environment, credentials and signing keys
+.env
+.env.*
+!.env.example
+**/config/passwords.yaml
+**/config/firebase_service_account_key.json
+**/android/app/google-services.json
+**/android/key.properties
+*.jks
+*.keystore
+
+# Dart, Flutter and native build output
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+coverage/
+ephemeral/
+**/android/local.properties
+**/Flutter/Generated.xcconfig
+**/Flutter/flutter_export_environment.sh
+*.apk
+*.aab
+*.log
+
+# Internal project files
+/bao_cao/
+/reports/
+/.agents/
+/.claude/
+*.docx
+*.pdf
+*.pptx
+*.pyc
+__pycache__/
+
+# Editors, OS and tool caches
+.idea/
+.vscode/
+.gitnexus/
+.DS_Store
+Thumbs.db
+node_modules/

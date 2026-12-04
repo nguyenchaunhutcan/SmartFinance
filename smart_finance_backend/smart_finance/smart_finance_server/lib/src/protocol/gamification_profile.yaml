@@ -1,0 +1,9 @@
+class: GamificationProfile
+table: gamification_profile
+fields:
+  userId: int
+  financialScore: int
+  level: int
+  currentStreak: int
+  longestStreak: int
+  lastSyncDate: DateTime?

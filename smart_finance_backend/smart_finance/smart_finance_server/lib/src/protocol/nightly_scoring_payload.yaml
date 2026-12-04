@@ -1,0 +1,3 @@
+class: NightlyScoringPayload
+fields:
+  executionDate: DateTime

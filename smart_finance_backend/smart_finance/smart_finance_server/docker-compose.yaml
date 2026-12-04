@@ -1,0 +1,99 @@
+services:
+  serverpod:
+    build:
+      context: ..
+      dockerfile: smart_finance_server/Dockerfile
+    command:
+      - --mode=development
+      - --server-id=default
+      - --logging=normal
+      - --role=monolith
+      - --apply-migrations
+    ports:
+      - "8085:8080"
+      - "8086:8081"
+      - "8087:8082"
+    environment:
+      SERVERPOD_PASSWORD_database: "${SERVERPOD_PASSWORD_database:?Set SERVERPOD_PASSWORD_database in .env}"
+      SERVERPOD_PASSWORD_redis: "${SERVERPOD_PASSWORD_redis:?Set SERVERPOD_PASSWORD_redis in .env}"
+      SERVERPOD_PASSWORD_serviceSecret: "${SERVERPOD_PASSWORD_serviceSecret:?Set SERVERPOD_PASSWORD_serviceSecret in .env}"
+      SERVERPOD_PASSWORD_jwtRefreshTokenHashPepper: "${SERVERPOD_PASSWORD_jwtRefreshTokenHashPepper:?Set SERVERPOD_PASSWORD_jwtRefreshTokenHashPepper in .env}"
+      SERVERPOD_PASSWORD_jwtHmacSha512PrivateKey: "${SERVERPOD_PASSWORD_jwtHmacSha512PrivateKey:?Set SERVERPOD_PASSWORD_jwtHmacSha512PrivateKey in .env}"
+      SERVERPOD_PASSWORD_emailSecretHashPepper: "${SERVERPOD_PASSWORD_emailSecretHashPepper:?Set SERVERPOD_PASSWORD_emailSecretHashPepper in .env}"
+      SMTP_USERNAME: "${SMTP_USERNAME:?Set SMTP_USERNAME in .env}"
+      SMTP_APP_PASSWORD: "${SMTP_APP_PASSWORD:?Set SMTP_APP_PASSWORD in .env}"
+      SMTP_FROM_NAME: "${SMTP_FROM_NAME:?Set SMTP_FROM_NAME in .env}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/ | grep -q '^OK'"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: smart_finance
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    volumes:
+      - smart_finance_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d smart_finance"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: ["redis-server", "--requirepass", "${SERVERPOD_PASSWORD_redis:?Set SERVERPOD_PASSWORD_redis in .env}"]
+    environment:
+      - REDIS_REPLICATION_MODE=master
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${SERVERPOD_PASSWORD_redis:?Set SERVERPOD_PASSWORD_redis in .env}", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    profiles: ["test"]
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: smart_finance_test
+      POSTGRES_PASSWORD: "${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD in .env}"
+    volumes:
+      - smart_finance_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d smart_finance_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: ["redis-server", "--requirepass", "${REDIS_TEST_PASSWORD:?Set REDIS_TEST_PASSWORD in .env}"]
+    environment:
+      - REDIS_REPLICATION_MODE=master
+    profiles: ["test"]
+
+volumes:
+  smart_finance_data:
+  smart_finance_test_data:

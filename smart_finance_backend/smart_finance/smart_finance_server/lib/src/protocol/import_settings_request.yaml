@@ -1,0 +1,10 @@
+class: ImportSettingsRequest
+fields:
+  monthlyBudget: double
+  openingBalance: double
+  savingsBalance: double
+  roundUpEnabled: bool
+  roundUpUnit: double
+  budgetAlertEnabled: bool
+  budgetAlertThreshold: double
+  timezone: String

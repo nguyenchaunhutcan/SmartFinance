@@ -1,0 +1,6 @@
+class: FinanceSnapshot
+fields:
+  settings: FinanceSettingsDto
+  transactions: List<FinanceTransactionDto>
+  recurringPayments: List<RecurringPaymentDto>
+  syncedAt: DateTime

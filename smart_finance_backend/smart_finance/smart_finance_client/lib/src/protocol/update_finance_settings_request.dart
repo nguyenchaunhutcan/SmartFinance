@@ -1,0 +1,171 @@
+/* AUTOMATICALLY GENERATED CODE DO NOT MODIFY */
+/*   To generate run: "serverpod generate"    */
+
+// ignore_for_file: implementation_imports
+// ignore_for_file: library_private_types_in_public_api
+// ignore_for_file: non_constant_identifier_names
+// ignore_for_file: public_member_api_docs
+// ignore_for_file: type_literal_in_constant_pattern
+// ignore_for_file: use_super_parameters
+// ignore_for_file: invalid_use_of_internal_member
+
+// ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:serverpod_client/serverpod_client.dart' as _i1;
+
+abstract class UpdateFinanceSettingsRequest implements _i1.SerializableModel {
+  UpdateFinanceSettingsRequest._({
+    required this.monthlyBudget,
+    required this.openingBalance,
+    required this.savingsBalance,
+    required this.roundUpEnabled,
+    required this.roundUpUnit,
+    required this.budgetAlertEnabled,
+    required this.budgetAlertThreshold,
+    this.lastBudgetAlertMonth,
+    required this.timezone,
+  });
+
+  factory UpdateFinanceSettingsRequest({
+    required double monthlyBudget,
+    required double openingBalance,
+    required double savingsBalance,
+    required bool roundUpEnabled,
+    required double roundUpUnit,
+    required bool budgetAlertEnabled,
+    required double budgetAlertThreshold,
+    String? lastBudgetAlertMonth,
+    required String timezone,
+  }) = _UpdateFinanceSettingsRequestImpl;
+
+  factory UpdateFinanceSettingsRequest.fromJson(
+    Map<String, dynamic> jsonSerialization,
+  ) {
+    return UpdateFinanceSettingsRequest(
+      monthlyBudget: (jsonSerialization['monthlyBudget'] as num).toDouble(),
+      openingBalance: (jsonSerialization['openingBalance'] as num).toDouble(),
+      savingsBalance: (jsonSerialization['savingsBalance'] as num).toDouble(),
+      roundUpEnabled: _i1.BoolJsonExtension.fromJson(
+        jsonSerialization['roundUpEnabled'],
+      ),
+      roundUpUnit: (jsonSerialization['roundUpUnit'] as num).toDouble(),
+      budgetAlertEnabled: _i1.BoolJsonExtension.fromJson(
+        jsonSerialization['budgetAlertEnabled'],
+      ),
+      budgetAlertThreshold: (jsonSerialization['budgetAlertThreshold'] as num)
+          .toDouble(),
+      lastBudgetAlertMonth:
+          jsonSerialization['lastBudgetAlertMonth'] as String?,
+      timezone: jsonSerialization['timezone'] as String,
+    );
+  }
+
+  double monthlyBudget;
+
+  double openingBalance;
+
+  double savingsBalance;
+
+  bool roundUpEnabled;
+
+  double roundUpUnit;
+
+  bool budgetAlertEnabled;
+
+  double budgetAlertThreshold;
+
+  String? lastBudgetAlertMonth;
+
+  String timezone;
+
+  /// Returns a shallow copy of this [UpdateFinanceSettingsRequest]
+  /// with some or all fields replaced by the given arguments.
+  @_i1.useResult
+  UpdateFinanceSettingsRequest copyWith({
+    double? monthlyBudget,
+    double? openingBalance,
+    double? savingsBalance,
+    bool? roundUpEnabled,
+    double? roundUpUnit,
+    bool? budgetAlertEnabled,
+    double? budgetAlertThreshold,
+    String? lastBudgetAlertMonth,
+    String? timezone,
+  });
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      '__className__': 'UpdateFinanceSettingsRequest',
+      'monthlyBudget': monthlyBudget,
+      'openingBalance': openingBalance,
+      'savingsBalance': savingsBalance,
+      'roundUpEnabled': roundUpEnabled,
+      'roundUpUnit': roundUpUnit,
+      'budgetAlertEnabled': budgetAlertEnabled,
+      'budgetAlertThreshold': budgetAlertThreshold,
+      if (lastBudgetAlertMonth != null)
+        'lastBudgetAlertMonth': lastBudgetAlertMonth,
+      'timezone': timezone,
+    };
+  }
+
+  @override
+  String toString() {
+    return _i1.SerializationManager.encode(this);
+  }
+}
+
+class _Undefined {}
+
+class _UpdateFinanceSettingsRequestImpl extends UpdateFinanceSettingsRequest {
+  _UpdateFinanceSettingsRequestImpl({
+    required double monthlyBudget,
+    required double openingBalance,
+    required double savingsBalance,
+    required bool roundUpEnabled,
+    required double roundUpUnit,
+    required bool budgetAlertEnabled,
+    required double budgetAlertThreshold,
+    String? lastBudgetAlertMonth,
+    required String timezone,
+  }) : super._(
+         monthlyBudget: monthlyBudget,
+         openingBalance: openingBalance,
+         savingsBalance: savingsBalance,
+         roundUpEnabled: roundUpEnabled,
+         roundUpUnit: roundUpUnit,
+         budgetAlertEnabled: budgetAlertEnabled,
+         budgetAlertThreshold: budgetAlertThreshold,
+         lastBudgetAlertMonth: lastBudgetAlertMonth,
+         timezone: timezone,
+       );
+
+  /// Returns a shallow copy of this [UpdateFinanceSettingsRequest]
+  /// with some or all fields replaced by the given arguments.
+  @_i1.useResult
+  @override
+  UpdateFinanceSettingsRequest copyWith({
+    double? monthlyBudget,
+    double? openingBalance,
+    double? savingsBalance,
+    bool? roundUpEnabled,
+    double? roundUpUnit,
+    bool? budgetAlertEnabled,
+    double? budgetAlertThreshold,
+    Object? lastBudgetAlertMonth = _Undefined,
+    String? timezone,
+  }) {
+    return UpdateFinanceSettingsRequest(
+      monthlyBudget: monthlyBudget ?? this.monthlyBudget,
+      openingBalance: openingBalance ?? this.openingBalance,
+      savingsBalance: savingsBalance ?? this.savingsBalance,
+      roundUpEnabled: roundUpEnabled ?? this.roundUpEnabled,
+      roundUpUnit: roundUpUnit ?? this.roundUpUnit,
+      budgetAlertEnabled: budgetAlertEnabled ?? this.budgetAlertEnabled,
+      budgetAlertThreshold: budgetAlertThreshold ?? this.budgetAlertThreshold,
+      lastBudgetAlertMonth: lastBudgetAlertMonth is String?
+          ? lastBudgetAlertMonth
+          : this.lastBudgetAlertMonth,
+      timezone: timezone ?? this.timezone,
+    );
+  }
+}

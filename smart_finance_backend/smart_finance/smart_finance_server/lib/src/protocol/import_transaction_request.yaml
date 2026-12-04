@@ -1,0 +1,11 @@
+class: ImportTransactionRequest
+fields:
+  clientId: String
+  amount: double
+  type: String
+  category: String
+  note: String
+  occurredAt: DateTime
+  updatedAt: DateTime
+  roundUp: double
+  receiptPath: String?

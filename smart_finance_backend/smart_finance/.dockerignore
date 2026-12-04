@@ -1,0 +1,12 @@
+# Never send local credentials to the Docker build context.
+smart_finance_server/.env
+smart_finance_server/.env.*
+smart_finance_server/config/firebase_service_account_key.json
+smart_finance_server/config/passwords.yaml
+
+# Local build and package caches are not required by the image.
+.dart_tool/
+**/.dart_tool/
+**/build/
+**/.runtime/
+**/*.log

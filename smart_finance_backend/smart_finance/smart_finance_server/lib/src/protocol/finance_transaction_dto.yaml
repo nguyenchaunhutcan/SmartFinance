@@ -1,0 +1,13 @@
+class: FinanceTransactionDto
+fields:
+  clientId: String
+  amount: double
+  currency: String
+  type: String
+  category: String
+  note: String
+  occurredAt: DateTime
+  updatedAt: DateTime
+  roundUp: double
+  receiptPath: String?
+  recurringSourceClientId: String?

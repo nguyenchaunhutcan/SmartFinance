@@ -1,0 +1,8 @@
+class: RecurringPaymentRequest
+fields:
+  clientId: String
+  name: String
+  amount: double
+  category: String
+  day: int
+  enabled: bool

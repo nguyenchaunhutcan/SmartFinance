@@ -1,0 +1,9 @@
+class: UserBadge
+table: user_badge
+fields:
+  userId: int
+  badgeId: String
+  badgeName: String
+  iconUrl: String
+  earnedDate: DateTime
+  description: String

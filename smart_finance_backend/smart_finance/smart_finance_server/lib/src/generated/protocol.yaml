@@ -1,0 +1,41 @@
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+accountProfile:
+  - changeFullName:
+  - removeUserImage:
+  - setUserImage:
+  - changeUserName:
+  - get:
+analytics:
+  - getMonthlyAnalytics:
+  - getExpenseBreakdown:
+  - requestExportCSV:
+  - incrementCategoryExpense:
+finance:
+  - getSnapshot:
+  - createTransaction:
+  - deleteTransaction:
+  - updateSettings:
+  - createRecurring:
+  - updateRecurring:
+  - toggleRecurring:
+  - deleteRecurring:
+  - importLocalSnapshot:
+gamification:
+  - getUserProfile:
+  - getUnlockedBadges:
+receipt:
+  - createUploadTicket:
+  - verifyUpload:
+  - downloadReceipt:
+greeting:
+  - hello:

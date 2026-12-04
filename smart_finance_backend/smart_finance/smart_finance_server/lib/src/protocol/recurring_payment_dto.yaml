@@ -1,0 +1,10 @@
+class: RecurringPaymentDto
+fields:
+  clientId: String
+  name: String
+  amount: double
+  currency: String
+  category: String
+  day: int
+  enabled: bool
+  updatedAt: DateTime

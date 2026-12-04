@@ -1,0 +1,6 @@
+class: ImportLocalSnapshotRequest
+fields:
+  sourceHash: String
+  settings: ImportSettingsRequest
+  transactions: List<ImportTransactionRequest>
+  recurring: List<ImportRecurringRequest>

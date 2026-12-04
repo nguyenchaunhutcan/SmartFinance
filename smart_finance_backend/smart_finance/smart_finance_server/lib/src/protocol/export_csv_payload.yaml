@@ -1,0 +1,4 @@
+class: ExportCsvPayload
+fields:
+  userId: int
+  format: String

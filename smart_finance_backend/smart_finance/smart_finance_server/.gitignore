@@ -1,0 +1,29 @@
+# Files and directories created by pub
+.dart_tool/
+.packages
+
+# Conventional directory for build outputs
+build/
+
+# Ignore the flutter web app directory
+web/app
+
+# Directory created by dartdoc
+doc/api/
+
+# Passwords file
+config/passwords.yaml
+
+# Firebase service account key for Firebase auth
+config/firebase_service_account_key.json
+
+# Local runtime files created by smart_finance.ps1
+.runtime/
+serverpod.stdout.log
+serverpod.stderr.log
+
+# Local secrets. Commit .env.example only.
+.env
+.env.*
+!.env.example
+config/passwords.yaml

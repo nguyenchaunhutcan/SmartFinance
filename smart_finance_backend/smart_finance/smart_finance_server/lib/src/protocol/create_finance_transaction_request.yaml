@@ -1,0 +1,10 @@
+class: CreateFinanceTransactionRequest
+fields:
+  clientId: String
+  amount: double
+  type: String
+  category: String
+  note: String
+  roundUp: double
+  # Optional so that older clients keep working; the server falls back to now.
+  occurredAt: DateTime?

@@ -1,0 +1,4 @@
+class: ReceiptUploadTicket
+fields:
+  uploadDescription: String
+  path: String

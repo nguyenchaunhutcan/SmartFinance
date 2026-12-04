@@ -1,0 +1,11 @@
+class: UpdateFinanceSettingsRequest
+fields:
+  monthlyBudget: double
+  openingBalance: double
+  savingsBalance: double
+  roundUpEnabled: bool
+  roundUpUnit: double
+  budgetAlertEnabled: bool
+  budgetAlertThreshold: double
+  lastBudgetAlertMonth: String?
+  timezone: String

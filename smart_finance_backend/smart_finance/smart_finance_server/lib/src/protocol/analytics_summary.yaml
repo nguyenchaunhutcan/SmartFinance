@@ -1,0 +1,9 @@
+class: AnalyticsSummary
+fields:
+  monthYear: String
+  totalExpense: double
+  totalIncome: double
+  totalSaved: double
+  totalTransactions: int
+  topExpenseCategory: String?
+  categoryBreakdown: Map<String, double>

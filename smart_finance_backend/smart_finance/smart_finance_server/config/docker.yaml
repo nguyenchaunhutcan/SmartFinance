@@ -1,0 +1,35 @@
+apiServer:
+  port: 8080
+  publicHost: 10.0.2.2
+  publicPort: 8085
+  publicScheme: http
+
+insightsServer:
+  port: 8081
+  publicHost: 10.0.2.2
+  publicPort: 8086
+  publicScheme: http
+
+webServer:
+  port: 8082
+  publicHost: 10.0.2.2
+  publicPort: 8087
+  publicScheme: http
+
+database:
+  host: postgres
+  port: 5432
+  name: smart_finance
+  user: postgres
+
+redis:
+  enabled: true
+  host: redis
+  port: 6379
+
+maxRequestSize: 524288
+
+sessionLogs:
+  persistentEnabled: true
+  consoleEnabled: true
+  consoleLogFormat: text
