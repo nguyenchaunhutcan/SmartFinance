@@ -240,13 +240,12 @@ void main() {
 
       final first = await endpoints.finance.getSnapshot(authenticatedSession);
       final second = await endpoints.finance.getSnapshot(authenticatedSession);
-      final recurringTransactions = second.transactions.where(
-        (item) => item.clientId == 'rec_monthly_2026_7',
-      );
-
       expect(first.transactions, hasLength(1));
-      expect(recurringTransactions, hasLength(1));
-      expect(recurringTransactions.single.amount, 100000);
+      expect(second.transactions, hasLength(1));
+      final recurringTransaction = second.transactions.single;
+      expect(recurringTransaction.clientId, startsWith('rec_monthly_'));
+      expect(recurringTransaction.clientId, first.transactions.single.clientId);
+      expect(recurringTransaction.amount, 100000);
     });
   });
 }
